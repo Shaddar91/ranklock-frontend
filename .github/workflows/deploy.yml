@@ -24,7 +24,7 @@ jobs:
       - run: npm ci
       - name: Item texts from upstream
         run: |
-          node scripts/gen-item-catalog.mjs || {
+          { node scripts/gen-item-catalog.mjs && npx vitest related --run src/data/*.json; } || {
             git checkout -- src/data
             echo "::warning::Item texts not updated from upstream, this build uses the committed src/data"
           }

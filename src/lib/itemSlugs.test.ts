@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import catalog from '../data/items-detail.json';
 import {
   ITEM_ID_REDIRECTS,
   ITEM_SLUG_OVERRIDES,
@@ -8,6 +9,8 @@ import {
   slugCatalog,
   slugToItemId,
 } from './itemSlugs';
+
+const itemCount = Object.keys(catalog).length;
 
 const rows = (...items: [number, string][]) => Object.fromEntries(items.map(([id, name]) => [String(id), { name }]));
 
@@ -25,10 +28,11 @@ describe('itemSlug', () => {
 });
 
 describe('catalog slugs', () => {
-  it('covers the 190 catalog items with unique slugs in slug form', () => {
+  it('covers every catalog item with unique slugs in slug form', () => {
     const slugs = Object.values(ITEM_SLUGS);
-    expect(slugs).toHaveLength(190);
-    expect(new Set(slugs).size).toBe(190);
+    expect(itemCount).toBeGreaterThan(150); //A cut-off upstream list must not pass: the build then keeps the committed one.
+    expect(slugs).toHaveLength(itemCount);
+    expect(new Set(slugs).size).toBe(itemCount);
     expect(slugs.every((s) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s))).toBe(true);
   });
   it('splits the two Silencers through the override table', () => {
@@ -46,7 +50,7 @@ describe('catalog slugs', () => {
     expect(itemPath(1)).toBe('/items/1/');
   });
   it('maps every numeric item URL to a 301 at its slug, apex and per locale', () => {
-    expect(Object.keys(ITEM_ID_REDIRECTS)).toHaveLength(190 * 7);
+    expect(Object.keys(ITEM_ID_REDIRECTS)).toHaveLength(itemCount * 7);
     expect(ITEM_ID_REDIRECTS['/items/7409189']).toEqual({ status: 301, destination: '/items/improved-spirit/' });
     expect(ITEM_ID_REDIRECTS['/ru/items/3133167885']).toEqual({ status: 301, destination: '/ru/items/silencer-active/' });
     expect(ITEM_ID_REDIRECTS['/en/items/7409189']).toBeUndefined();
