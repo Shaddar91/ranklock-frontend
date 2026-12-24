@@ -4,8 +4,6 @@ on:
   push:
     branches: [master]
   workflow_dispatch: {}
-  repository_dispatch:
-    types: [data_version]
   #Stats are baked into the pages at build time, so without a weekly rebuild a quiet repo keeps serving unboundedly stale stats.
   schedule:
     - cron: '47 4 * * 1'
@@ -24,11 +22,15 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Item texts from upstream
+        run: |
+          node scripts/gen-item-catalog.mjs || {
+            git checkout -- src/data
+            echo "::warning::Item texts not updated from upstream, this build uses the committed src/data"
+          }
       - run: npm run lint
       - run: npm run type-check
       - run: npm test
-      - name: Item catalog drift check
-        run: node scripts/gen-item-catalog.mjs --check
       #The bake-empty guard fails this build when the /items/stats bake returns 0 rows; escape hatch for an intentional empty-stats build is ALLOW_EMPTY_STATS_BUILD: '1' in the env below.
       - run: npm run build
         env:

@@ -32,14 +32,9 @@
 //Re-run when the item set changes (new patch / new items):
 //    node scripts/gen-item-catalog.mjs
 //
-//CI drift gate (R19):
+//CI runs the regen above before every build; the committed files are its fallback.
+//Drift check, by hand (exit 1 = drift; upstream unreachable or malformed = exit 0 with a warning):
 //    node scripts/gen-item-catalog.mjs --check
-//Runs the SAME regen path (live fetch + full transform — the generator is inert
-//unless items-detail.json is actually regenerated, so --check must exercise the
-//real thing), but writes to a temp dir and diffs against the committed files
-//instead of overwriting them. Exit 1 = drift (fix: run the plain regen above and
-//commit). Upstream unreachable/malformed = exit 0 with a loud ::warning:: — a
-//third-party CDN outage must not block a code deploy; only real drift may.
 import { writeFileSync, mkdirSync, mkdtempSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
