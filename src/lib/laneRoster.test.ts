@@ -50,15 +50,15 @@ describe('roster membership', () => {
 
 describe('url round trip', () => {
   it('encodes ids in axis order with the hero scope after a colon', () => {
-    expect(encodeRoster([p(104319610, 'Sleep64'), p(103082711, 'Shaddar', 67)])).toBe(
-      '104319610,103082711:67',
+    expect(encodeRoster([p(104319610, 'Sleep64'), p(123456789, 'Player two', 67)])).toBe(
+      '104319610,123456789:67',
     );
   });
 
   it('decodes back to the same slots', () => {
-    expect(decodeRoster('104319610,103082711:67')).toEqual([
+    expect(decodeRoster('104319610,123456789:67')).toEqual([
       { account_id: 104319610, hero_id: null },
-      { account_id: 103082711, hero_id: 67 },
+      { account_id: 123456789, hero_id: 67 },
     ]);
   });
 
@@ -77,7 +77,7 @@ describe('url round trip', () => {
 describe('asAccountId', () => {
   it('routes an all-digits query to the by-id lookup', () => {
     expect(asAccountId('104319610')).toBe(104319610);
-    expect(asAccountId('  103082711 ')).toBe(103082711);
+    expect(asAccountId('  123456789 ')).toBe(123456789);
   });
 
   it('leaves a name to the name search', () => {

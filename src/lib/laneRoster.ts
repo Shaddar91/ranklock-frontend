@@ -66,7 +66,7 @@ export function scopeRoster(
   return roster.map((r) => (r.account_id === account_id ? { ...r, scope } : r));
 }
 
-//?players=104319610,103082711:67 — ids in axis order, a hero scope appended after a colon. Names
+//?players=104319610,123456789:67 — ids in axis order, a hero scope appended after a colon. Names
 //are NOT encoded: they are re-read from the API so a shared link cannot carry a stale display name.
 export function encodeRoster(roster: readonly RosterEntry[]): string {
   return roster

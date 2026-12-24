@@ -3,7 +3,7 @@ import { playerCardUrl, playerSelectionQuery, playerShareUrl, playerSharePath, r
 
 describe('playerShareUrl', () => {
   it('builds the canonical share URL for a bare profile', () => {
-    expect(playerShareUrl(103082711)).toBe('https://ranklock.app/players/103082711/');
+    expect(playerShareUrl(123456789)).toBe('https://ranklock.app/players/123456789/');
   });
 
   it('builds the site-relative path', () => {
@@ -15,8 +15,8 @@ describe('playerShareUrl', () => {
   });
 
   it('appends the frozen window and a slugged hero', () => {
-    expect(playerShareUrl(103082711, { hero_id: 35, from: '2026-08-24', to: '2026-09-03' })).toBe(
-      'https://ranklock.app/players/103082711/?hero=viscous&from=2026-08-24&to=2026-09-03',
+    expect(playerShareUrl(123456789, { hero_id: 35, from: '2026-08-24', to: '2026-09-03' })).toBe(
+      'https://ranklock.app/players/123456789/?hero=viscous&from=2026-08-24&to=2026-09-03',
     );
   });
 
@@ -49,8 +49,8 @@ describe('playerShareUrl', () => {
 
 describe('playerCardUrl', () => {
   it('targets the /hero/{slug}.png route (not a query param) when a hero is selected', () => {
-    expect(playerCardUrl(103082711, { hero_id: 35, from: '2026-08-24', to: '2026-09-03' })).toBe(
-      'https://og.ranklock.app/og/player/103082711/hero/viscous.png?from=2026-08-24&to=2026-09-03',
+    expect(playerCardUrl(123456789, { hero_id: 35, from: '2026-08-24', to: '2026-09-03' })).toBe(
+      'https://og.ranklock.app/og/player/123456789/hero/viscous.png?from=2026-08-24&to=2026-09-03',
     );
   });
 
